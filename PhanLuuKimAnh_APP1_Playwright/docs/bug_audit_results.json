@@ -1,0 +1,726 @@
+{
+  "consoleErrors": [
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/detail/8898",
+      "text": "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+    },
+    {
+      "url": "https://demo1.cybersoft.edu.vn/sign-up",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "pageUrl": "https://demo1.cybersoft.edu.vn/sign-up",
+      "status": 500,
+      "apiUrl": "https://movie0706.cybersoft.edu.vn/api/QuanLyNguoiDung/DangKy"
+    }
+  ],
+  "brokenImages": [
+    {
+      "section": "Home_Initial",
+      "src": "https://s3img.vcdn.vn/123phim/2021/04/lat-mat-48h-16177782153424.png",
+      "alt": "Img alt",
+      "complete": true,
+      "naturalWidth": 0,
+      "visible": true
+    },
+    {
+      "section": "News_DienAnh24h",
+      "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+      "alt": "Img alt",
+      "complete": true,
+      "naturalWidth": 0,
+      "visible": true
+    },
+    {
+      "section": "News_Review",
+      "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+      "alt": "Img alt",
+      "complete": true,
+      "naturalWidth": 0,
+      "visible": true
+    },
+    {
+      "section": "News_KhuyenMai",
+      "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+      "alt": "Img alt",
+      "complete": true,
+      "naturalWidth": 0,
+      "visible": true
+    },
+    {
+      "section": "MovieDetail",
+      "src": "./logo.png",
+      "alt": "Logo",
+      "complete": true,
+      "naturalWidth": 0,
+      "visible": true
+    }
+  ],
+  "linksAudit": {
+    "cinemaChiTietLinks": [
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      }
+    ],
+    "footer": {
+      "footerLinks": [
+        {
+          "text": "FAQ",
+          "imgAlt": "",
+          "href": "",
+          "target": ""
+        },
+        {
+          "text": "Thỏa thuận sử dụng",
+          "imgAlt": "",
+          "href": "",
+          "target": ""
+        },
+        {
+          "text": "Brand Guidelines",
+          "imgAlt": "",
+          "href": "",
+          "target": ""
+        },
+        {
+          "text": "Chính sách bảo mật",
+          "imgAlt": "",
+          "href": "",
+          "target": ""
+        },
+        {
+          "text": "",
+          "imgAlt": "cgvlogo",
+          "href": "https://www.cgv.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "bhdlogo",
+          "href": "https://www.bhdstar.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "galaxylogo",
+          "href": "https://www.galaxycine.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "starlogo",
+          "href": "http://cinestar.com.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "lottelogo",
+          "href": "http://lottecinemavn.com/LCHS/index.aspx",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "megalogo",
+          "href": "https://www.megagscinemas.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "betalogo",
+          "href": "https://www.betacinemas.vn/home.htm",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "ddclogo",
+          "href": "http://ddcinema.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "touchlogo",
+          "href": "https://touchcinema.com/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "cinemaxlogo",
+          "href": "https://cinemaxvn.com/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "starlightlogo",
+          "href": "https://starlight.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "dcinelogo",
+          "href": "https://www.dcine.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "zalologo",
+          "href": "https://zalopay.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "payoologo",
+          "href": "https://www.payoo.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "vietcombanklogo",
+          "href": "https://portal.vietcombank.com.vn/Pages/Home.aspx",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "agribanklogo",
+          "href": "https://www.payoo.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "viettinbanklogo",
+          "href": "https://www.vietinbank.vn/web/home/vn/index.html",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "ivblogo",
+          "href": "https://www.indovinabank.com.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "bachamlogo",
+          "href": "https://webv3.123go.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "labanlogo",
+          "href": "https://laban.vn/",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "",
+          "href": "https://apps.apple.com/vn/app/tix-%C4%91%E1%BA%B7t-v%C3%A9-nhanh-nh%E1%BA%A5t/id615186197",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "",
+          "href": "https://play.google.com/store/apps/details?id=vn.com.vng.phim123",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "",
+          "href": "https://apps.apple.com/vn/app/tix-%C4%91%E1%BA%B7t-v%C3%A9-nhanh-nh%E1%BA%A5t/id615186197",
+          "target": "_blank"
+        },
+        {
+          "text": "",
+          "imgAlt": "",
+          "href": "https://play.google.com/store/apps/details?id=vn.com.vng.phim123",
+          "target": "_blank"
+        }
+      ],
+      "staticTexts": [
+        {
+          "label": "FAQ",
+          "tagName": "A",
+          "hasLinkParent": true,
+          "href": null
+        },
+        {
+          "label": "Thỏa thuận sử dụng",
+          "tagName": "A",
+          "hasLinkParent": true,
+          "href": null
+        },
+        {
+          "label": "Brand Guidelines",
+          "tagName": "A",
+          "hasLinkParent": true,
+          "href": null
+        },
+        {
+          "label": "Chính sách bảo mật",
+          "tagName": "A",
+          "hasLinkParent": true,
+          "href": null
+        }
+      ]
+    }
+  },
+  "homeAudit": {
+    "filmDropdownOptions": [
+      "Phim",
+      "The Gentlemen Dangbk",
+      "Man of Steel",
+      "AVATAR 2",
+      "gái già lắm chiêu",
+      "SPIDER-MAN: NO WAY HOME",
+      "doctor stranger 2",
+      "Nhà Bà Nữ",
+      "RỪNG SĂN NGƯỜI",
+      "Captain Marvel 2",
+      "iron man 4",
+      "Thor 6",
+      "CÔ GÁI TỪ QUÁ KHỨ",
+      "BỖNG DƯNG TRÚNG SỐ",
+      "John Cena WWE",
+      "HÀNH TRÌNH CỦA MOANA 2",
+      "Địa đạo",
+      "########################################################################3333"
+    ],
+    "suspiciousFilmTitles": [
+      "########################################################################3333"
+    ]
+  },
+  "registerAudit": {
+    "fieldsPresent": [
+      {
+        "name": "taiKhoan",
+        "type": "text",
+        "placeholder": null
+      },
+      {
+        "name": "matKhau",
+        "type": "password",
+        "placeholder": null
+      },
+      {
+        "name": "confirmPassWord",
+        "type": "password",
+        "placeholder": null
+      },
+      {
+        "name": "hoTen",
+        "type": "text",
+        "placeholder": null
+      },
+      {
+        "name": "email",
+        "type": "text",
+        "placeholder": null
+      }
+    ],
+    "vietnameseAccentedNameTest": {
+      "input": "Nguyễn Văn An",
+      "inlineErrors": [],
+      "swalTitle": "Đăng ký thành công"
+    },
+    "whitespaceOnlyHoTenTest": {
+      "inlineErrors": [],
+      "swalTitle": "Đăng ký thành công"
+    },
+    "invalidEmailMissingAt": {
+      "inlineErrors": [],
+      "alertText": [
+        "Email đã tồn tại!"
+      ],
+      "swalTitle": "",
+      "currentUrl": "https://demo1.cybersoft.edu.vn/sign-up"
+    }
+  },
+  "loginAudit": {
+    "loggedInCanStillOpenSignIn": true
+  },
+  "quickBookingAudit": {},
+  "movieDetailAudit": {
+    "url": "https://demo1.cybersoft.edu.vn/detail/8898",
+    "brokenImgs": [
+      {
+        "src": "./logo.png",
+        "alt": "Logo",
+        "complete": true,
+        "naturalWidth": 0,
+        "visible": true
+      }
+    ],
+    "buttonsAndLinks": [
+      {
+        "tag": "A",
+        "text": "Lịch Chiếu",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "Cụm Rạp",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "Tin Tức",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "Ứng Dụng",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "Đăng Nhập",
+        "href": "/sign-in"
+      },
+      {
+        "tag": "A",
+        "text": "Đăng Ký",
+        "href": "/sign-up"
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "Mua vé",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null
+      },
+      {
+        "tag": "A",
+        "text": "07-12-2025 ~ 06:00",
+        "href": "/purchase/46716"
+      },
+      {
+        "tag": "A",
+        "text": "07-07-2026 ~ 20:00",
+        "href": "/purchase/46717"
+      }
+    ]
+  },
+  "bookingSeatAudit": {
+    "showtimeUrl": "https://demo1.cybersoft.edu.vn/purchase/16531",
+    "initialPrice": "0VND",
+    "availableCount": 14,
+    "classesSample": [
+      {
+        "num": "11",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "12",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "16",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "25",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "33",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "45",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null jss27",
+        "bgColor": "rgb(255, 165, 0)"
+      },
+      {
+        "num": "49",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "61",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null jss27",
+        "bgColor": "rgb(255, 165, 0)"
+      },
+      {
+        "num": "96",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "97",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "112",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "130",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "145",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      },
+      {
+        "num": "146",
+        "className": "MuiButtonBase-root MuiButton-root MuiButton-text jss21 null null",
+        "bgColor": "rgb(233, 233, 233)"
+      }
+    ],
+    "priceHistory": [
+      {
+        "step": 1,
+        "seat": "11",
+        "totalAfterClick": "75000VND"
+      },
+      {
+        "step": 2,
+        "seat": "12",
+        "totalAfterClick": "150000VND"
+      },
+      {
+        "step": 3,
+        "seat": "16",
+        "totalAfterClick": "225000VND"
+      },
+      {
+        "step": 4,
+        "seat": "25",
+        "totalAfterClick": "300000VND"
+      },
+      {
+        "step": 5,
+        "seat": "33",
+        "totalAfterClick": "375000VND"
+      },
+      {
+        "step": 6,
+        "seat": "45",
+        "totalAfterClick": "465000VND"
+      },
+      {
+        "step": 7,
+        "seat": "49",
+        "totalAfterClick": "540000VND"
+      },
+      {
+        "step": 8,
+        "seat": "61",
+        "totalAfterClick": "630000VND"
+      },
+      {
+        "step": 9,
+        "seat": "96",
+        "totalAfterClick": "705000VND"
+      },
+      {
+        "step": 10,
+        "seat": "97",
+        "totalAfterClick": "780000VND"
+      },
+      {
+        "step": 11,
+        "seat": "112",
+        "totalAfterClick": "855000VND"
+      },
+      {
+        "step": 12,
+        "seat": "130",
+        "totalAfterClick": "930000VND"
+      }
+    ],
+    "swalAfter12Seats": ""
+  },
+  "accountAudit": {
+    "guestAccessToAccount": {
+      "finalUrl": "https://demo1.cybersoft.edu.vn/",
+      "redirectedToLogin": false,
+      "bodyText": "Lịch Chiếu\nCụm Rạp\nTin Tức\nỨng Dụng\nĐăng Nhập\nĐăng Ký\nPhim\nThe Gentlemen Dangbk\nMan of Steel\nAVATAR 2\ngái già lắm chiêu\nSPIDER-MAN: NO WAY HOME\ndoctor stranger 2\nNhà Bà Nữ\nRỪNG SĂN NGƯỜI\nCaptain Marvel 2\niron man 4\nThor 6\nCÔ GÁI TỪ QUÁ KHỨ\nBỖNG DƯNG TRÚNG SỐ\nJohn Cena WWE\nHÀNH TRÌNH CỦA MOANA 2\nĐịa "
+    },
+    "multiWordNameFormVisible": false,
+    "emptyBookingHistoryText": "Lịch sử đặt vé",
+    "invalidEmailUpdate": {
+      "inlineErrors": [],
+      "swalTitle": "Email đã tồn tại!"
+    },
+    "privilegeEscalationTest": {
+      "isRoleDisabled": false,
+      "options": [
+        "Khách Hàng",
+        "Quản Trị"
+      ],
+      "swalAfterSubmit": "Cập nhật thành công",
+      "persistedRoleValueAfterReload": "KhachHang"
+    }
+  },
+  "newsAudit": {
+    "dienAnhBrokenImgs": [
+      {
+        "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+        "alt": "Img alt",
+        "complete": true,
+        "naturalWidth": 0,
+        "visible": true
+      }
+    ],
+    "reviewBrokenImgs": [
+      {
+        "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+        "alt": "Img alt",
+        "complete": true,
+        "naturalWidth": 0,
+        "visible": true
+      }
+    ],
+    "khuyenMaiBrokenImgs": [
+      {
+        "src": "https://s3img.vcdn.vn/123phim/2021/04/ban-tay-diet-quy-evil-expeller-16177781815781.png",
+        "alt": "Img alt",
+        "complete": true,
+        "naturalWidth": 0,
+        "visible": true
+      }
+    ],
+    "articleLinks": [
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      },
+      {
+        "text": "[chi tiết]",
+        "href": "/"
+      }
+    ]
+  },
+  "responsiveAudit": {
+    "seatMapMobile": {
+      "innerWidth": 375,
+      "scrollWidth": 457,
+      "hasHorizontalOverflow": true
+    },
+    "homeMobile": {
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "hasHorizontalOverflow": false
+    }
+  }
+}

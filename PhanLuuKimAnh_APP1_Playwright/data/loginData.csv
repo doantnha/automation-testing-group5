@@ -1,0 +1,3 @@
+tcId,title,caseType,taiKhoan,matKhau,expectedMessage
+LOG-02,Kiểm tra hệ thống báo lỗi bắt buộc nhập khi bỏ trống Tài khoản và Mật khẩu trên form Đăng nhập,empty_all,,,Đây là trường bắt buộc
+LOG-03,Kiểm tra hệ thống báo lỗi đăng nhập thất bại khi nhập đúng Tài khoản nhưng sai Mật khẩu,wrong_password,USE_DYNAMIC_USER,SaiMatKhau_999!,Tài khoản hoặc mật khẩu không đúng

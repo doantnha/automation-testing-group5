@@ -1,0 +1,59 @@
+name: Playwright Automation CI - CyberSoft APP1
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  playwright-tests:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: https://demo1.cybersoft.edu.vn
+      BROWSER: chromium
+      HEADLESS: 'true'
+      WORKERS: '3'
+      # Mật khẩu tài khoản kiểm thử: khai báo tại Settings > Secrets and variables > Actions
+      TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+
+    steps:
+      - name: 1. Checkout source code
+        uses: actions/checkout@v4
+
+      - name: 2. Verify required secrets
+        run: |
+          if [ -z "$TEST_PASSWORD" ]; then
+            echo "::error::Thiếu Secret TEST_PASSWORD. Vào Settings > Secrets and variables > Actions để khai báo."
+            exit 1
+          fi
+
+      - name: 3. Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+
+      - name: 4. Install dependencies
+        run: npm ci
+
+      - name: 5. Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: 6. Run Playwright Automation Suite (Parallel Execution)
+        run: npx playwright test
+
+      - name: 7. Upload Playwright HTML Report, Allure Results & Winston Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automation-test-reports
+          path: |
+            playwright-report/
+            allure-results/
+            test-results/
+            logs/
+          retention-days: 14

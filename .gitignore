@@ -1,0 +1,23 @@
+# Node / Playwright
+node_modules/
+.env
+.env.local
+playwright-report/
+test-results/
+allure-results/
+allure-report/
+logs/
+*.log
+
+# Java / Maven / Gradle
+target/
+build/
+.gradle/
+*.class
+*.jar
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

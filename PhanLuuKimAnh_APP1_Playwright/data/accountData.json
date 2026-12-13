@@ -1,0 +1,30 @@
+{
+  "validUpdate": {
+    "hoTen": "TesterUpdated",
+    "soDt": "0909888777"
+  },
+  "invalidUpdateCases": [
+    {
+      "tcId": "ACC-05",
+      "title": "Kiểm tra hệ thống báo lỗi bắt buộc nhập khi xóa trống trường Họ tên trong Cài đặt tài khoản",
+      "field": "hoTen",
+      "value": "",
+      "expectBlocked": true
+    },
+    {
+      "tcId": "ACC-06",
+      "title": "Kiểm tra hệ thống báo lỗi khi cập nhật Email sai định dạng (thiếu ký tự @)",
+      "field": "email",
+      "value": "email_sai_dinh_dang",
+      "expectBlocked": true,
+      "knownBugJira": "https://truongan.atlassian.net/browse/CYB-12"
+    },
+    {
+      "tcId": "ACC-07",
+      "title": "Kiểm tra hệ thống báo lỗi khi nhập ký tự chữ cái vào trường Số điện thoại trong Cài đặt tài khoản",
+      "field": "soDt",
+      "value": "abcxyz",
+      "expectBlocked": true
+    }
+  ]
+}

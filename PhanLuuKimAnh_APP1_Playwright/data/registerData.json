@@ -1,0 +1,23 @@
+{
+  "validationCases": [
+    {
+      "tcId": "REG-02",
+      "title": "Kiểm tra hệ thống báo lỗi bắt buộc nhập khi bỏ trống các trường trên form Đăng ký",
+      "caseType": "empty_all",
+      "taiKhoan": "",
+      "matKhau": "",
+      "nhapLaiMatKhau": "",
+      "hoTen": "",
+      "email": "",
+      "expectedErrorKeyword": "Đây là trường bắt buộc"
+    },
+    {
+      "tcId": "REG-03",
+      "title": "Kiểm tra hệ thống báo lỗi khi nhập Email sai định dạng thiếu ký tự @ [Jira: CYB-6]",
+      "caseType": "invalid_email",
+      "useDynamicAccount": true,
+      "email": "email.sai.dinh.dang.khong.a.cong",
+      "expectedErrorKeyword": "Email không đúng định dạng"
+    }
+  ]
+}
