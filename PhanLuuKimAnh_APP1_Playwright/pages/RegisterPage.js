@@ -16,7 +16,6 @@ class RegisterPage extends BasePage {
     this.submitBtn = page.getByRole('button', { name: /đăng ký/i });
     this.loginRedirectLink = page.locator('a[href="/sign-in"]').last();
 
-    // Thông báo lỗi inline dưới từng input (Material-UI FormHelperText) & Alert / SweetAlert2
     this.fieldErrors = page.locator('.MuiFormHelperText-root.Mui-error, p.Mui-error');
     this.alertMessage = page.locator('.MuiAlert-message');
     this.swalPopup = page.locator('.swal2-popup');

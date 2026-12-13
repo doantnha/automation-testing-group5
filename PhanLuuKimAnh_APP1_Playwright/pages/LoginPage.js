@@ -28,7 +28,7 @@ class LoginPage extends BasePage {
   }
 
   async dismissSuccessModalIfPresent() {
-    // Chờ phản hồi xác thực từ Server hoàn tất (Popup SweetAlert2 xuất hiện hoặc URL chuyển khỏi /sign-in)
+
     await Promise.race([
       this.swalPopup.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {}),
       this.page.waitForURL((url) => !url.pathname.includes('/sign-in'), { timeout: 10000 }).catch(() => {}),

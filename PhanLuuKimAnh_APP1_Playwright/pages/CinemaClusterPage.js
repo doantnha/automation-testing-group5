@@ -29,21 +29,11 @@ class CinemaClusterPage extends BasePage {
     await this.clickElement(this.showtimeLinks.first(), 'Khung giờ chiếu đầu tiên');
   }
 
-  /**
-   * Tìm và mở suất chiếu còn ĐỦ số ghế trống tối thiểu.
-   * Tránh phụ thuộc cứng vào suất chiếu đầu tiên (mỗi lần đặt vé thành công sẽ khóa vĩnh viễn ghế),
-   * giúp kịch bản kiểm thử ổn định qua nhiều lần chạy và giữ đúng bản chất kiểm thử giá trị biên.
-   * @param {import('./BookingPage')} bookingPage
-   * @param {number} minSeats Số ghế trống tối thiểu cần có
-   * @param {number} maxShowtimesToCheck Số suất chiếu tối đa sẽ kiểm tra
-   * @returns {Promise<string>} Đường dẫn suất chiếu đã mở
-   */
   async openShowtimeWithMinSeats(bookingPage, minSeats, maxShowtimesToCheck = 10) {
-    // Lịch chiếu được tải từ API nên có thể chậm: Explicit Wait theo NAVIGATION_TIMEOUT trong .env
+
     await this.showtimeLinks.first().waitFor({ state: 'attached', timeout: EnvConfig.timeouts.navigation });
     await this.scrollToElement(this.showtimeLinks.first(), 'Khu vực Lịch chiếu Cụm Rạp');
 
-    // Thu thập toàn bộ đường dẫn suất chiếu TRƯỚC khi rời Trang chủ
     const hrefs = await this.showtimeLinks.evaluateAll((links) =>
       links.map((a) => a.getAttribute('href')).filter(Boolean)
     );

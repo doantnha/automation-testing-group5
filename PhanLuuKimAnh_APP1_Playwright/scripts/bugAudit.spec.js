@@ -53,7 +53,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       }
     });
 
-    // Helper: Quét toàn bộ ảnh hỏng đang có trong DOM
     async function scanBrokenImages(sectionName) {
       const imgs = await page.evaluate(() => {
         return Array.from(document.querySelectorAll('img')).map((img) => ({
@@ -69,23 +68,18 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       return broken;
     }
 
-    // =========================================================================
-    // 1. HOME PAGE, BANNER, QUICK BOOKING, CINEMA CLUSTER, NEWS, FOOTER
-    // =========================================================================
     await page.goto('https://demo1.cybersoft.edu.vn/', { waitUntil: 'networkidle', timeout: 45000 }).catch(() => {});
     await page.waitForTimeout(1500);
 
     await scanBrokenImages('Home_Initial');
     await page.screenshot({ path: path.join(screenshotDir, '01_home_banner_broken_img.png') });
 
-    // Kiểm tra dữ liệu rác trong dropdown Phim của Thanh Đặt vé nhanh
     const filmOptions = await page.locator('select').first().locator('option').allInnerTexts();
     findings.homeAudit.filmDropdownOptions = filmOptions;
     findings.homeAudit.suspiciousFilmTitles = filmOptions.filter(
       (t) => /#{3,}|[a-zA-Z]\1{4,}/.test(t)
     );
 
-    // Kiểm tra liên kết [chi tiết] ở Cụm Rạp
     const chiTietLinks = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('a'))
         .filter((a) => a.textContent && a.textContent.includes('[chi tiết]'))
@@ -93,7 +87,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
     });
     findings.linksAudit.cinemaChiTietLinks = chiTietLinks;
 
-    // Kiểm tra Tin tức: 3 tabs (Điện Ảnh 24h, Review, Khuyến mãi) + nút XEM THÊM + link bài viết
     const newsTabDienAnh = page.getByRole('tab', { name: /điện ảnh 24h/i });
     if ((await newsTabDienAnh.count()) > 0) {
       await newsTabDienAnh.scrollIntoViewIfNeeded();
@@ -116,7 +109,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       findings.newsAudit.khuyenMaiBrokenImgs = await scanBrokenImages('News_KhuyenMai');
       await page.screenshot({ path: path.join(screenshotDir, '03_news_khuyenmai_tab.png') });
 
-      // Kiểm tra các link trong khu vực Tin tức trỏ đi đâu
       findings.newsAudit.articleLinks = await page.evaluate(() => {
         const panel = document.querySelector('[role="tabpanel"]:not([hidden])');
         if (!panel) return [];
@@ -127,7 +119,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       });
     }
 
-    // Kiểm tra Footer: TIX links (FAQ, Chính sách...), Đối tác logos, Social icons
     const footerAudit = await page.evaluate(() => {
       const footer = document.querySelector('footer') || document.body;
       const allLinks = Array.from(footer.querySelectorAll('a')).map((a) => ({
@@ -137,7 +128,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
         target: a.getAttribute('target') || '',
       }));
 
-      // Kiểm tra FAQ, Thỏa thuận sử dụng, Brand Guidelines, Chính sách bảo mật có phải thẻ <a> không
       const staticTexts = ['FAQ', 'Thỏa thuận sử dụng', 'Brand Guidelines', 'Chính sách bảo mật'].map(
         (label) => {
           const el = Array.from(document.querySelectorAll('*')).find(
@@ -161,9 +151,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       await page.screenshot({ path: path.join(screenshotDir, '04_footer_links.png') });
     }
 
-    // =========================================================================
-    // 2. MOVIE DETAIL PAGE (/detail/:id)
-    // =========================================================================
     await page.goto('https://demo1.cybersoft.edu.vn/', { waitUntil: 'domcontentloaded' });
     const firstMovieHref = await page.locator('a[href^="/detail/"]').first().getAttribute('href');
     if (firstMovieHref) {
@@ -181,13 +168,9 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       await page.screenshot({ path: path.join(screenshotDir, '05_movie_detail.png') });
     }
 
-    // =========================================================================
-    // 3. REGISTER PAGE (/sign-up) DEEP VALIDATION AUDIT
-    // =========================================================================
     await page.goto('https://demo1.cybersoft.edu.vn/sign-up', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(500);
 
-    // 3.1 Liệt kê các trường input có trên form Đăng ký (kiểm tra thiếu trường Số ĐT)
     findings.registerAudit.fieldsPresent = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('form input')).map((inp) => ({
         name: inp.getAttribute('name'),
@@ -196,7 +179,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       }));
     });
 
-    // 3.2 Kiểm tra nhập Họ tên Tiếng Việt có dấu ("Nguyễn Văn An") xem có bị chặn nhầm không!
     const ts1 = Date.now().toString().slice(-6);
     await page.locator('input[name="taiKhoan"]').fill(`cybvn${ts1}`);
     await page.locator('input[name="matKhau"]').fill('Cybersoft123');
@@ -217,7 +199,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       await page.screenshot({ path: path.join(screenshotDir, '06_register_vietnamese_name_bug.png') });
     }
 
-    // 3.3 Kiểm tra nhập khoảng trắng toàn bộ ("     ") vào Tài khoản & Họ tên
     await page.goto('https://demo1.cybersoft.edu.vn/sign-up', { waitUntil: 'domcontentloaded' });
     const ts2 = (Date.now() + 1).toString().slice(-6);
     await page.locator('input[name="taiKhoan"]').fill(`   ${ts2}   `);
@@ -235,7 +216,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       await page.screenshot({ path: path.join(screenshotDir, '07_register_whitespace_name_bug.png') });
     }
 
-    // 3.4 Kiểm tra Email sai định dạng thiếu @ ("abc.123.khong.co.a.cong")
     await page.goto('https://demo1.cybersoft.edu.vn/sign-up', { waitUntil: 'domcontentloaded' });
     const ts3 = (Date.now() + 2).toString().slice(-6);
     await page.locator('input[name="taiKhoan"]').fill(`cybbademail${ts3}`);
@@ -253,9 +233,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
     };
     await page.screenshot({ path: path.join(screenshotDir, '08_register_invalid_email_bug.png') });
 
-    // =========================================================================
-    // 4. UNAUTHENTICATED ACCESS TO /account (GUEST ACCESS GUARD BUG)
-    // =========================================================================
     const guestCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const guestPage = await guestCtx.newPage();
     await guestPage.goto('https://demo1.cybersoft.edu.vn/account', { waitUntil: 'networkidle' }).catch(() => {});
@@ -268,10 +245,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
     await guestPage.screenshot({ path: path.join(screenshotDir, '09_guest_access_account_bug.png') });
     await guestCtx.close();
 
-    // =========================================================================
-    // 5. ACCOUNT BUGS: MULTI-WORD NAME DISAPPEARING FORM & ADMIN PRIVILEGE ESCALATION!
-    // =========================================================================
-    // 5.1 User có Họ tên nhiều từ có khoảng trắng ("Nguyen Van Tester") -> mất form Cài đặt tài khoản!
     await page.goto('https://demo1.cybersoft.edu.vn/sign-up', { waitUntil: 'domcontentloaded' });
     const tsSpaceName = `${Date.now().toString().slice(-6)}91`;
     const lettersSpace = tsSpaceName.split('').map((d) => String.fromCharCode(65 + Number(d))).join('');
@@ -303,10 +276,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       .catch(() => false);
     await page.screenshot({ path: path.join(screenshotDir, '10_account_multiword_missing_form_bug.png') });
 
-    // 5.2 User có Họ tên 1 từ -> kiểm tra:
-    //   a) Lịch sử đặt vé trống có thông báo không hay trắng trơn?
-    //   b) User thường có tự đổi "Mã Loại Người Dùng" thành "Quản Trị" (Admin) được không?!
-    //   c) Cập nhật Email sai định dạng & SĐT chữ/ngắn trên /account
     const singleCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const sPage = await singleCtx.newPage();
     const tsSingle = `${Date.now().toString().slice(-6)}42`;
@@ -332,7 +301,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
     await sPage.getByRole('button', { name: /đăng nhập/i }).click();
     await sPage.waitForTimeout(2500);
 
-    // Kiểm tra khi ĐÃ đăng nhập mà truy cập lại /sign-in và /sign-up có bị chặn/redirect không
     await sPage.goto('https://demo1.cybersoft.edu.vn/sign-in', { waitUntil: 'domcontentloaded' });
     await sPage.waitForTimeout(800);
     findings.loginAudit.loggedInCanStillOpenSignIn = await sPage
@@ -343,14 +311,12 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
     await sPage.goto('https://demo1.cybersoft.edu.vn/account', { waitUntil: 'networkidle' }).catch(() => {});
     await sPage.waitForTimeout(1500);
 
-    // Kiểm tra Lịch sử đặt vé rỗng
     findings.accountAudit.emptyBookingHistoryText = await sPage.evaluate(() => {
       const h1s = Array.from(document.querySelectorAll('h1'));
       const histH1 = h1s.find((h) => h.textContent.includes('Lịch sử đặt vé'));
       return histH1 ? histH1.parentElement.innerText.trim() : 'NOT_FOUND';
     });
 
-    // Kiểm tra cập nhật Email sai định dạng trên /account
     if (await sPage.locator('input[name="email"]').isVisible().catch(() => false)) {
       await sPage.locator('input[name="soDt"], input[name="soDT"]').first().fill('0901234567');
       await sPage.locator('input[name="email"]').fill('email_khong_hop_le');
@@ -364,7 +330,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
         await sPage.locator('.swal2-confirm').click({ timeout: 2000 }).catch(() => {});
       }
 
-      // Kiểm tra LỖ HỔNG LEO THANG ĐẶC QUYỀN: Đổi Mã Loại Người Dùng -> Quản Trị!
       await sPage.goto('https://demo1.cybersoft.edu.vn/account', { waitUntil: 'networkidle' }).catch(() => {});
       await sPage.waitForTimeout(1500);
       const roleSelect = sPage.locator('select[name="maLoaiNguoiDung"]');
@@ -372,7 +337,7 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
         const isRoleDisabled = await roleSelect.isDisabled();
         const options = await roleSelect.locator('option').allInnerTexts();
         await sPage.locator('input[name="soDt"], input[name="soDT"]').first().fill('0901234567');
-        await roleSelect.selectOption({ index: 1 }); // Chọn Quản Trị
+        await roleSelect.selectOption({ index: 1 });
         await sPage.screenshot({ path: path.join(screenshotDir, '11_account_privilege_escalation_select.png') });
         await sPage.getByRole('button', { name: /cập nhật/i }).click();
         await sPage.waitForTimeout(1800);
@@ -393,9 +358,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       }
     }
 
-    // =========================================================================
-    // 6. SEAT MAP & PRICE CALCULATION AUDIT (/purchase/:id)
-    // =========================================================================
     await sPage.goto('https://demo1.cybersoft.edu.vn/', { waitUntil: 'domcontentloaded' });
     await sPage.waitForTimeout(1500);
     const firstPurchaseHref = await sPage.locator('a[href^="/purchase/"]').first().getAttribute('href');
@@ -403,7 +365,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
       await sPage.goto(`https://demo1.cybersoft.edu.vn${firstPurchaseHref}`, { waitUntil: 'networkidle' }).catch(() => {});
       await sPage.waitForTimeout(2000);
 
-      // Kiểm tra giá mặc định 0 ghế, giá 1 ghế thường, giá 1 ghế VIP, và chọn 12 ghế liên tiếp
       const seatAudit = await sPage.evaluate(() => {
         const getPriceText = () => {
           const el = Array.from(document.querySelectorAll('p, h1, h2, h3, span')).find((e) =>
@@ -446,9 +407,6 @@ test.describe('Deep QA Bug Audit - CyberSoft APP 1', () => {
         swalAfter12Seats,
       };
 
-      // =========================================================================
-      // 7. RESPONSIVE MOBILE (375x812) OVERFLOW & LAYOUT AUDIT
-      // =========================================================================
       await sPage.setViewportSize({ width: 375, height: 812 });
       await sPage.waitForTimeout(800);
       findings.responsiveAudit.seatMapMobile = await sPage.evaluate(() => ({

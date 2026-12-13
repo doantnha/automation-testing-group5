@@ -10,10 +10,6 @@ const AccountPage = require('../pages/AccountPage');
 const HomeSectionsPage = require('../pages/HomeSectionsPage');
 const { logger, logPass, logFail } = require('../utils/logger');
 
-/**
- * BaseTest Fixture - Quản lý vòng đời Browser/Page, khởi tạo Page Objects,
- * cấu hình Hooks (Setup / Teardown), ghi log chi tiết và tự động đính kèm Screenshot khi Fail.
- */
 const test = base.test.extend({
   headerPage: async ({ page }, use) => {
     await use(new HeaderPage(page));
@@ -44,13 +40,11 @@ const test = base.test.extend({
   },
 });
 
-// Hook Setup trước mỗi kịch bản kiểm thử
 test.beforeEach(async ({}, testInfo) => {
   logger.info(`====================================================================`);
   logger.info(`[START TEST] ${testInfo.title} (File: ${testInfo.file.split(/[\\/]/).pop()})`);
 });
 
-// Hook Teardown sau mỗi kịch bản kiểm thử: Ghi log kết quả & Tự động chụp Screenshot nếu Fail
 test.afterEach(async ({ page }, testInfo) => {
   if (testInfo.status !== testInfo.expectedStatus) {
     const errorMessage = testInfo.error ? testInfo.error.message : 'Test failed';

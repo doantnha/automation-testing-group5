@@ -8,7 +8,6 @@ const loginCsvCases = DataReader.readCsv('loginData.csv');
 test.describe('03. Đăng nhập & Đăng xuất (Login & Logout - DDT CSV Validation)', () => {
   let sharedUser;
 
-  // Tạo sẵn tài khoản sạch qua Page Object RegisterPage (không hardcode tài khoản / URL)
   test.beforeAll(async ({ browser }) => {
     sharedUser = await createRegisteredUser(browser, 'cyblogin');
   });
@@ -33,7 +32,6 @@ test.describe('03. Đăng nhập & Đăng xuất (Login & Logout - DDT CSV Valid
     await expect(headerPage.registerLink).toBeVisible();
   });
 
-  // Data-Driven Testing từ CSV (data/loginData.csv): Bỏ trống (LOG-02) & Sai mật khẩu (LOG-03)
   for (const row of loginCsvCases) {
     test(`${row.tcId}: ${row.title} @validation`, async ({ loginPage }) => {
       await loginPage.open();

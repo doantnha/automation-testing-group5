@@ -3,7 +3,7 @@ const BasePage = require('./BasePage');
 class BookingPage extends BasePage {
   constructor(page) {
     super(page);
-    // Các nút ghế trong sơ đồ (số thứ tự ghế hoặc "X" nếu đã đặt)
+
     this.allSeatButtons = page.locator('button').filter({ hasText: /^(\d{1,3}|X)$/ });
     this.availableSeats = page.locator('button:not([disabled])').filter({ hasText: /^\d{1,3}$/ });
     this.bookedSeats = page.locator('button[disabled]').filter({ hasText: /^X$/ });
@@ -17,7 +17,6 @@ class BookingPage extends BasePage {
     this.swalConfirmBtn = page.locator('.swal2-confirm');
   }
 
-  /** Chờ sơ đồ ghế tải xong dữ liệu từ API (Auto-waiting, không hard-sleep) */
   async waitForSeatMapLoaded() {
     await this.allSeatButtons.first().waitFor({ state: 'visible' });
   }
@@ -26,7 +25,6 @@ class BookingPage extends BasePage {
     return this.availableSeats.count();
   }
 
-  /** Locator dòng hiển thị ghế đã chọn trong bảng Thông tin vé (mục "Chọn:") */
   getSelectedSeatHeading(seatNum) {
     return this.page.getByRole('heading', { name: new RegExp(`Ghế\\s*${seatNum}\\b`, 'i') });
   }
@@ -38,10 +36,6 @@ class BookingPage extends BasePage {
     return seatNum;
   }
 
-  /**
-   * Chọn liên tiếp đúng `count` ghế trống. Báo lỗi rõ ràng nếu suất chiếu không đủ ghế,
-   * để kịch bản giá trị biên không bao giờ âm thầm chọn thiếu ghế.
-   */
   async selectSeats(count) {
     const available = await this.availableSeats.count();
     if (available < count) {

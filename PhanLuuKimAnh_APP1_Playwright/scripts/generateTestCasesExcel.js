@@ -241,7 +241,6 @@ async function generateTestCasesWorkbook() {
     },
   ];
 
-  // 1. Tạo Sheet Tổng hợp Dashboard (00_Summary)
   const summarySheet = workbook.addWorksheet('00_Summary', {
     views: [{ showGridLines: true }],
   });
@@ -354,7 +353,6 @@ async function generateTestCasesWorkbook() {
     { width: 16 },
   ];
 
-  // 2. Tạo từng Sheet riêng cho mỗi Feature
   const columnsConfig = [
     { header: 'ID', key: 'id', width: 12 },
     { header: 'Title', key: 'title', width: 42 },

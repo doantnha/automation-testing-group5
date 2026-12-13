@@ -3,7 +3,7 @@ const BasePage = require('./BasePage');
 class HomeSectionsPage extends BasePage {
   constructor(page) {
     super(page);
-    // Tin tức (News)
+
     this.tabDienAnh24h = page.getByRole('tab', { name: /điện ảnh 24h/i }).or(
       page.getByText('Điện Ảnh 24h', { exact: false })
     ).first();
@@ -16,13 +16,11 @@ class HomeSectionsPage extends BasePage {
     this.xemThemBtn = page.getByRole('button', { name: /xem thêm/i });
     this.thuGonBtn = page.getByRole('button', { name: /thu gọn/i });
 
-    // Ứng dụng (App)
     this.appSectionHeading = page.getByText(/ứng dụng tiện lợi/i).first();
     this.downloadAppBtn = page.getByRole('button', { name: /app miễn phí|tải về ngay/i }).or(
       page.getByText(/app miễn phí|tải về ngay/i)
     ).first();
 
-    // Footer
     this.footerSection = page.locator('footer').or(page.getByText(/ĐỐI TÁC/i).locator('..')).first();
     this.partnerText = page.getByText('ĐỐI TÁC', { exact: false }).first();
     this.zionCopyright = page.getByText(/ZION|TIX/i).last();

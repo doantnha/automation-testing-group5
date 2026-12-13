@@ -22,7 +22,7 @@ test.describe('04. Sơ đồ ghế & Đặt vé (Seat Map & Ticket Booking)', ()
     cinemaClusterPage,
     bookingPage,
   }) => {
-    // Chọn suất chiếu còn tối thiểu 2 ghế trống thay vì phụ thuộc cứng vào suất chiếu đầu tiên
+
     await cinemaClusterPage.openShowtimeWithMinSeats(bookingPage, 2);
 
     const seatNum = await bookingPage.selectAvailableSeatByIndex(0);
@@ -41,7 +41,6 @@ test.describe('04. Sơ đồ ghế & Đặt vé (Seat Map & Ticket Booking)', ()
   }) => {
     const seatsToSelect = MAX_TICKETS_PER_BOOKING + 1;
 
-    // Bắt buộc mở suất chiếu còn >= 12 ghế để chắc chắn chọn được đúng 11 ghế (vượt biên tối đa 10)
     await cinemaClusterPage.openShowtimeWithMinSeats(bookingPage, seatsToSelect + 1);
     await bookingPage.selectSeats(seatsToSelect);
 

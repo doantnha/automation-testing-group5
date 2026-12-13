@@ -30,7 +30,6 @@ class AccountPage extends BasePage {
     await this.clickElement(this.passwordToggleBtn, 'Biểu tượng Mắt ẩn/hiện mật khẩu');
   }
 
-  /** Thử gõ thêm ký tự vào ô Tài khoản (dùng để kiểm tra ô này bị khóa chỉnh sửa) */
   async tryEditUsername(text) {
     await this.typeText(this.taiKhoanInput, text, 'ô Tài khoản (ID đăng nhập)');
   }

@@ -7,13 +7,11 @@ class HeaderPage extends BasePage {
     this.logoLink = this.headerContainer.locator('a[href="/"], a').first();
     this.logoImg = this.headerContainer.locator('img').first();
 
-    // Navigation menu items
     this.menuLichChieu = this.headerContainer.getByText('Lịch Chiếu', { exact: false });
     this.menuCumRap = this.headerContainer.getByText('Cụm Rạp', { exact: false });
     this.menuTinTuc = this.headerContainer.getByText('Tin Tức', { exact: false });
     this.menuUngDung = this.headerContainer.getByText('Ứng Dụng', { exact: false });
 
-    // Guest buttons
     this.loginLink = this.headerContainer.locator('a[href="/sign-in"]').or(
       this.headerContainer.getByText('Đăng Nhập', { exact: false })
     ).first();
@@ -21,7 +19,6 @@ class HeaderPage extends BasePage {
       this.headerContainer.getByText('Đăng Ký', { exact: false })
     ).first();
 
-    // Logged-in user elements
     this.accountLink = this.headerContainer.locator('a[href="/account"], a[href="/taikhoan"]');
     this.logoutLink = this.headerContainer.getByText('Đăng xuất', { exact: false });
   }
@@ -58,10 +55,6 @@ class HeaderPage extends BasePage {
     await this.clickElement(this.registerLink, 'Nút "Đăng Ký" trên Header');
   }
 
-  /**
-   * Mở trang Hồ sơ tài khoản bằng cách nhấn vào tên người dùng trên Header
-   * @param {string} fullName Họ tên người dùng đang đăng nhập
-   */
   async goToUserProfile(fullName) {
     const userNameLink = this.headerContainer.getByText(fullName, { exact: false });
     await this.clickElement(userNameLink, `Tên người dùng "${fullName}" trên Header`);
@@ -72,7 +65,7 @@ class HeaderPage extends BasePage {
     const confirmBtn = this.page.locator('.swal2-confirm');
     if (await confirmBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
       await this.clickElement(confirmBtn, 'Nút xác nhận "Đồng ý" đăng xuất');
-      // Đóng tiếp popup thông báo "Đã đăng xuất" nếu có
+
       const secondOk = this.page.locator('.swal2-confirm');
       if (await secondOk.isVisible({ timeout: 3000 }).catch(() => false)) {
         await secondOk.click();

@@ -20,7 +20,6 @@ test.describe('02. Đăng ký tài khoản (Register - Happy Path & DDT JSON Val
     await expect(registerPage.swalTitle).toContainText(/đăng ký thành công/i);
   });
 
-  // Data-Driven Testing từ JSON (data/registerData.json): Bỏ trống (REG-02) & Sai định dạng Email (REG-03)
   for (const item of registerData.validationCases) {
     test(`${item.tcId}: ${item.title} @validation`, async ({ registerPage }) => {
       let payload = item;
@@ -49,7 +48,7 @@ test.describe('02. Đăng ký tài khoản (Register - Happy Path & DDT JSON Val
 
     await registerPage.open();
     const secondUser = DataReader.generateUniqueUser('cybdupnew');
-    secondUser.email = firstUser.email; // Sử dụng lại Email đã tồn tại
+    secondUser.email = firstUser.email;
     await registerPage.register(secondUser);
 
     logAssert('Kiểm tra Server trả về cảnh báo từ chối Email trùng lặp');
