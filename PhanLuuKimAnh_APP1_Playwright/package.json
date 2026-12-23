@@ -1,7 +1,7 @@
 {
   "name": "cybersoft-app1-playwright-capstone",
   "version": "1.0.0",
-  "description": "Automation Testing Framework for CyberSoft Movie Booking (APP 1) using Playwright, JavaScript, POM, DDT, Winston Logger & Allure/HTML Report",
+  "description": "Playwright Automation Testing Framework - APP 1",
   "main": "playwright.config.js",
   "scripts": {
     "clean:allure": "node -e \"require('fs').rmSync('allure-results',{recursive:true,force:true})\"",
@@ -14,11 +14,10 @@
     "test:validation": "npm run clean:allure && npx playwright test --grep @validation",
     "test:parallel": "npm run clean:allure && npx playwright test --workers=4",
     "report:html": "npx playwright show-report playwright-report",
-    "report:allure": "npx allure serve allure-results",
-    "generate:excel": "node scripts/generateTestCasesExcel.js"
+    "report:allure": "npx allure serve allure-results"
   },
   "keywords": [],
-  "author": "",
+  "author": "Phan Luu Kim Anh",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

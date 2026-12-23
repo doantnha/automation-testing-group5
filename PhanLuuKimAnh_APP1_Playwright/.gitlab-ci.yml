@@ -9,9 +9,8 @@ playwright_e2e_test:
     BROWSER: "chromium"
     HEADLESS: "true"
     WORKERS: "3"
-    # TEST_PASSWORD: khai báo tại Settings > CI/CD > Variables (Masked) - không ghi trong file này
   before_script:
-    - 'if [ -z "$TEST_PASSWORD" ]; then echo "Thiếu biến TEST_PASSWORD trong GitLab CI/CD Variables"; exit 1; fi'
+    - 'if [ -z "$TEST_PASSWORD" ]; then echo "Missing TEST_PASSWORD variable"; exit 1; fi'
     - npm ci
     - npx playwright install --with-deps chromium
   script:

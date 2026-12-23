@@ -17,36 +17,35 @@ jobs:
       BROWSER: chromium
       HEADLESS: 'true'
       WORKERS: '3'
-      # Mật khẩu tài khoản kiểm thử: khai báo tại Settings > Secrets and variables > Actions
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
 
     steps:
-      - name: 1. Checkout source code
+      - name: Checkout source code
         uses: actions/checkout@v4
 
-      - name: 2. Verify required secrets
+      - name: Verify required secrets
         run: |
           if [ -z "$TEST_PASSWORD" ]; then
-            echo "::error::Thiếu Secret TEST_PASSWORD. Vào Settings > Secrets and variables > Actions để khai báo."
+            echo "::error::Missing TEST_PASSWORD secret."
             exit 1
           fi
 
-      - name: 3. Setup Node.js LTS
+      - name: Setup Node.js LTS
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
           cache: 'npm'
 
-      - name: 4. Install dependencies
+      - name: Install dependencies
         run: npm ci
 
-      - name: 5. Install Playwright browser
+      - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
-      - name: 6. Run Playwright Automation Suite (Parallel Execution)
+      - name: Run Playwright tests
         run: npx playwright test
 
-      - name: 7. Upload Playwright HTML Report, Allure Results & Winston Logs
+      - name: Upload test reports and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
