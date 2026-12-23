@@ -1,4 +1,5 @@
 const { test, expect } = require('../fixtures/baseTest');
+const EnvConfig = require('../config/env.config');
 const { logAssert } = require('../utils/logger');
 
 test.describe('01. Trang chủ, Danh sách Phim & Đặt vé nhanh (Smoke & Quick Booking)', () => {
@@ -16,6 +17,8 @@ test.describe('01. Trang chủ, Danh sách Phim & Đặt vé nhanh (Smoke & Quic
     await expect(headerPage.logoImg).toBeVisible();
     await expect(headerPage.menuLichChieu).toBeVisible();
     await expect(headerPage.menuCumRap).toBeVisible();
+    await expect(headerPage.menuTinTuc).toBeVisible();
+    await expect(headerPage.menuUngDung).toBeVisible();
     await expect(headerPage.loginLink).toBeVisible();
     await expect(headerPage.registerLink).toBeVisible();
 
@@ -32,21 +35,21 @@ test.describe('01. Trang chủ, Danh sách Phim & Đặt vé nhanh (Smoke & Quic
   }) => {
     await expect(async () => {
       expect(await quickBookingPage.filmOptions.count()).toBeGreaterThan(1);
-    }).toPass({ timeout: 15000 });
+    }).toPass({ timeout: EnvConfig.timeouts.expect });
     await quickBookingPage.selectMovieByIndex(1);
 
     await expect(async () => {
       expect(await quickBookingPage.cinemaOptions.count()).toBeGreaterThan(1);
-    }).toPass({ timeout: 15000 });
+    }).toPass({ timeout: EnvConfig.timeouts.expect });
     await quickBookingPage.selectCinemaByIndex(1);
 
     await expect(async () => {
       expect(await quickBookingPage.dateOptions.count()).toBeGreaterThan(1);
-    }).toPass({ timeout: 15000 });
+    }).toPass({ timeout: EnvConfig.timeouts.expect });
     await quickBookingPage.selectShowtimeByIndex(1);
 
     await quickBookingPage.clickBuyTicketNow();
     logAssert('Kiểm tra hệ thống điều hướng sang trang Sơ đồ ghế (/purchase/:id)');
-    await expect(page).toHaveURL(/\/(purchase|sign-in)/);
+    await expect(page).toHaveURL(/\/purchase\/\d+/);
   });
 });

@@ -15,7 +15,9 @@ function requireEnv(name) {
 }
 
 function numberEnv(name, defaultValue) {
-  const parsed = Number(process.env[name]);
+  const raw = process.env[name];
+  if (raw === undefined || raw.trim() === '') return defaultValue;
+  const parsed = Number(raw);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : defaultValue;
 }
 
@@ -35,6 +37,7 @@ const EnvConfig = {
   timeouts: {
     test: numberEnv('TEST_TIMEOUT', 60000),
     expect: numberEnv('EXPECT_TIMEOUT', 15000),
+    shortExpect: numberEnv('SHORT_EXPECT_TIMEOUT', 5000),
     action: numberEnv('ACTION_TIMEOUT', 15000),
     navigation: numberEnv('NAVIGATION_TIMEOUT', 30000),
   },

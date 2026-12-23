@@ -1,4 +1,5 @@
 const { logAction, logStep } = require('../utils/logger');
+const EnvConfig = require('../config/env.config');
 
 class BasePage {
 
@@ -58,11 +59,18 @@ class BasePage {
     return this.page.url();
   }
 
+  async isVisibleWithin(locator, timeout = EnvConfig.timeouts.shortExpect) {
+    return locator
+      .first()
+      .waitFor({ state: 'visible', timeout })
+      .then(() => true)
+      .catch(() => false);
+  }
+
   async confirmSweetAlertIfVisible() {
     const confirmBtn = this.page.locator('.swal2-confirm');
-    if (await confirmBtn.isVisible()) {
-      logAction('Xác nhận đóng popup thông báo (SweetAlert2)');
-      await confirmBtn.click();
+    if (await this.isVisibleWithin(confirmBtn)) {
+      await this.clickElement(confirmBtn, 'nút xác nhận đóng popup thông báo (SweetAlert2)');
     }
   }
 }

@@ -1,4 +1,5 @@
 const BasePage = require('./BasePage');
+const EnvConfig = require('../config/env.config');
 
 class LoginPage extends BasePage {
   constructor(page) {
@@ -28,17 +29,18 @@ class LoginPage extends BasePage {
   }
 
   async dismissSuccessModalIfPresent() {
+    const leftSignInPage = (url) => !url.pathname.includes('/sign-in');
 
     await Promise.race([
-      this.swalPopup.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {}),
-      this.page.waitForURL((url) => !url.pathname.includes('/sign-in'), { timeout: 10000 }).catch(() => {}),
+      this.swalPopup.waitFor({ state: 'visible', timeout: EnvConfig.timeouts.expect }).catch(() => {}),
+      this.page.waitForURL(leftSignInPage, { timeout: EnvConfig.timeouts.expect }).catch(() => {}),
     ]);
 
     const confirmBtn = this.page.locator('.swal2-confirm');
-    if (await confirmBtn.isVisible().catch(() => false)) {
-      await confirmBtn.click();
+    if (await this.isVisibleWithin(confirmBtn)) {
+      await this.clickElement(confirmBtn, 'nút xác nhận "Đăng nhập thành công"');
     }
-    await this.page.waitForURL((url) => !url.pathname.includes('/sign-in'), { timeout: 10000 }).catch(() => {});
+    await this.page.waitForURL(leftSignInPage, { timeout: EnvConfig.timeouts.navigation }).catch(() => {});
   }
 }
 

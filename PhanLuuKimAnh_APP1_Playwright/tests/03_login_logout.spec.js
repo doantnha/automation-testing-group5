@@ -38,11 +38,16 @@ test.describe('03. Đăng nhập & Đăng xuất (Login & Logout - DDT CSV Valid
       const usernameToTest = row.taiKhoan === 'USE_DYNAMIC_USER' ? sharedUser.taiKhoan : row.taiKhoan;
       await loginPage.login(usernameToTest, row.matKhau);
 
-      logAssert(`Kiểm tra hệ thống hiển thị thông báo lỗi cho kịch bản: ${row.caseType}`);
+      logAssert(`Kiểm tra hệ thống hiển thị thông báo lỗi "${row.expectedMessage}" cho kịch bản: ${row.caseType}`);
+      const expectedPattern = DataReader.toTextPattern(row.expectedMessage);
       if (row.caseType.startsWith('empty')) {
-        await expect(loginPage.fieldErrors.first()).toBeVisible();
+        const fieldError = loginPage.fieldErrors.filter({ hasText: expectedPattern }).first();
+        await expect(fieldError).toBeVisible();
+        await expect(fieldError).toContainText(expectedPattern);
       } else {
-        await expect(loginPage.alertError.or(loginPage.swalPopup).first()).toBeVisible();
+        const serverError = loginPage.alertError.or(loginPage.swalPopup).first();
+        await expect(serverError).toBeVisible();
+        await expect(serverError).toContainText(expectedPattern);
       }
     });
   }

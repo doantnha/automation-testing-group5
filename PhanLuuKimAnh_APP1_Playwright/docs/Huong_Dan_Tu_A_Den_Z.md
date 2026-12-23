@@ -1,12 +1,12 @@
 # 📘 HƯỚNG DẪN TỪ A ĐẾN Z: CÀI ĐẶT, TỔ CHỨC CODE & KIỂM SOÁT BỘ 12 TEST CASES (APP 1)
 
-Tài liệu này hướng dẫn chi tiết cách kiểm soát bộ **12 Test Cases trọng tâm** của dự án **Automation Testing (Playwright + JavaScript)** tại `D:\Automation_Test`.
+Tài liệu này hướng dẫn chi tiết cách kiểm soát bộ **12 Test Cases trọng tâm** của dự án **Automation Testing (Playwright + JavaScript)** trong thư mục repo `cybersoft-app1-playwright-capstone/`.
 
 ---
 
 ## 1. MỞ ỨNG DỤNG & CÀI ĐẶT TRONG VS CODE
 
-1. Mở **Visual Studio Code** → **File → Open Folder...** → chọn **`D:\Automation_Test`**.
+1. Mở **Visual Studio Code** → **File → Open Folder...** → chọn thư mục repo **`cybersoft-app1-playwright-capstone/`** (thư mục vừa `git clone` về máy).
 2. Cài 3 Extension trong VS Code (`Ctrl + Shift + X`):
    - **Playwright Test for VSCode** *(Microsoft)*
    - **Prettier - Code formatter**

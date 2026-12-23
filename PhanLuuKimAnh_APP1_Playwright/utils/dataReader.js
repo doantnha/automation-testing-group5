@@ -58,6 +58,11 @@ class DataReader {
     return rows;
   }
 
+  static toTextPattern(text) {
+    const escaped = String(text ?? '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(escaped, 'i');
+  }
+
   static generateUniqueUser(prefix = 'cybauto') {
     const cleanPrefix = prefix.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
     const digits = `${Date.now().toString().slice(-6)}${Math.floor(Math.random() * 90 + 10)}`;

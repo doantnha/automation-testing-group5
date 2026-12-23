@@ -26,8 +26,8 @@ module.exports = defineConfig({
 
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : EnvConfig.retries,
-  workers: process.env.CI ? 2 : EnvConfig.workers,
+  retries: process.env.RETRIES ? EnvConfig.retries : process.env.CI ? 2 : EnvConfig.retries,
+  workers: process.env.WORKERS ? EnvConfig.workers : process.env.CI ? 2 : EnvConfig.workers,
 
   reporter: [
     ['list'],

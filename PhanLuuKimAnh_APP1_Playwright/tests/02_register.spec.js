@@ -1,4 +1,5 @@
 const { test, expect } = require('../fixtures/baseTest');
+const EnvConfig = require('../config/env.config');
 const DataReader = require('../utils/dataReader');
 const { logAssert } = require('../utils/logger');
 
@@ -33,8 +34,12 @@ test.describe('02. Đăng ký tài khoản (Register - Happy Path & DDT JSON Val
 
       await registerPage.register(payload);
 
-      logAssert(`Kiểm tra hệ thống chặn đăng ký và hiển thị lỗi cho kịch bản: ${item.caseType}`);
-      await expect(registerPage.fieldErrors.first()).toBeVisible({ timeout: 5000 });
+      logAssert(`Kiểm tra hệ thống chặn đăng ký và hiển thị lỗi "${item.expectedErrorKeyword}" cho kịch bản: ${item.caseType}`);
+      const expectedError = registerPage.fieldErrors
+        .filter({ hasText: DataReader.toTextPattern(item.expectedErrorKeyword) })
+        .first();
+      await expect(expectedError).toBeVisible({ timeout: EnvConfig.timeouts.shortExpect });
+      await expect(expectedError).toContainText(DataReader.toTextPattern(item.expectedErrorKeyword));
     });
   }
 

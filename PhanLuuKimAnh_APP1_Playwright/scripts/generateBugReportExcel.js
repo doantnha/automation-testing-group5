@@ -112,7 +112,7 @@ const bugs = [
       '- Khi đã đăng nhập, truy cập /sign-in phải tự chuyển về Trang chủ.\n- Khi chưa đăng nhập, vào /purchase/:id phải yêu cầu đăng nhập ngay từ đầu.',
     actual:
       '- Đã đăng nhập vẫn hiển thị form Đăng nhập.\n- Khách chưa đăng nhập vẫn chọn được ghế trên Sơ đồ ghế, đến khi bấm ĐẶT VÉ mới báo "Bạn chưa đăng nhập".',
-    evidence: 'tests/06_booking_seatmap.spec.js (BKG-01)',
+    evidence: 'tests/04_booking_seatmap.spec.js (BKG-01)',
     jiraRef: 'New Auth Flow Bug',
   },
   {

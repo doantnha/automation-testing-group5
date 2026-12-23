@@ -25,14 +25,14 @@ Bộ dự án đã được tinh gọn tối ưu xuống **đúng 12 Test Cases 
 
 ## 2. CHUẨN BỊ MÀN HÌNH TRƯỚC GIỜ BẢO VỆ 10 PHÚT
 
-1. **Trên Chrome mở sẵn 4 Tab:**
-   - **Tab 1:** Slide thuyết trình.
-   - **Tab 2:** Google Sheets Test Cases (upload từ `docs/CyberSoft_APP1_TestCases_Automation.xlsx` — gồm đúng **12 Test Cases chia 5 Feature Sheets**).
+1. **Trên Chrome / PowerPoint mở sẵn 4 Tab:**
+   - **Tab 1:** Bộ 10 Slide thuyết trình (`docs/Slide_Bao_Ve_Do_An_APP1.pptx` — bao gồm Kiến trúc POM 4 tầng, Cây thư mục, Code minh họa, Ảnh HTML Report & Winston Log, 2 Bug tự động và Tổng hợp 18 Bug QA).
+   - **Tab 2:** Google Sheets Test Cases (upload từ `docs/CyberSoft_APP1_TestCases_Automation.xlsx` — gồm đúng **12 Test Cases chia 5 Feature Sheets**) kèm Bug Report (`docs/CyberSoft_APP1_Bug_Report.xlsx` — **18 Bugs**).
    - **Tab 3:** GitHub Public Repo (hiển thị `README.md`).
    - **Tab 4:** Báo cáo HTML Report (`npm run report:html` — hiển thị đúng **12 tests: 10 Passed, 2 Failed**).
-2. **Trên VS Code mở sẵn `D:\Automation_Test`:**
+2. **Trên VS Code mở sẵn thư mục repo `cybersoft-app1-playwright-capstone/`:**
    - Ghim sẵn: `playwright.config.js`, `pages/BasePage.js`, `fixtures/baseTest.js`, `tests/02_register.spec.js`, `tests/03_login_logout.spec.js`.
-   - Mở sẵn Terminal ở `PS D:\Automation_Test>`.
+   - Mở sẵn Terminal tại thư mục gốc của repo.
 
 ---
 

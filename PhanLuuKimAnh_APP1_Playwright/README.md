@@ -2,6 +2,15 @@
 
 Dự án **Automation Testing Framework** cuối khóa xây dựng bằng **Playwright + JavaScript** cho hệ thống đặt vé xem phim trực tuyến **CyberSoft Movie Booking (APP 1)** (`https://demo1.cybersoft.edu.vn/`).
 
+## 🔗 Hồ Sơ Bàn Giao & Liên Kết Nhanh
+
+| Hạng mục nộp bài | Liên kết trực tiếp | Ghi chú |
+| :--- | :--- | :--- |
+| **1. GitHub Public Repository** | [`github.com/phanluukimanh/cybersoft-app1-playwright`](https://github.com/phanluukimanh/cybersoft-app1-playwright) | Mã nguồn sạch chuẩn POM 4 tầng + CI/CD |
+| **2. Bộ 12 Test Cases chuẩn hóa** | [`docs/CyberSoft_APP1_TestCases_Automation.xlsx`](docs/CyberSoft_APP1_TestCases_Automation.xlsx) | 5 Feature Sheets độc lập (`UI → Happy → Negative`) |
+| **3. Slide Bảo Vệ Đồ Án (10 Slides)** | [`docs/Slide_Bao_Ve_Do_An_APP1.pptx`](docs/Slide_Bao_Ve_Do_An_APP1.pptx) | Tỷ lệ 16:9 kèm sơ đồ POM, Code, HTML Report & Ảnh Bug |
+| **4. Báo Cáo Rà Soát 18 Bug Thực Tế** | [`docs/CyberSoft_APP1_Bug_Report.xlsx`](docs/CyberSoft_APP1_Bug_Report.xlsx) | 1 Critical, 6 High, 8 Medium, 3 Low + [`docs/bug-screenshots/`](docs/bug-screenshots/) |
+
 ---
 
 ## 📌 1. Điểm Nổi Bật Của Kiến Trúc Framework
@@ -43,7 +52,7 @@ Bộ **12 Test Cases trọng tâm** bao phủ đầy đủ các luồng chức n
 ## 📂 3. Cấu Trúc Thư Mục Dự Án
 
 ```text
-D:\Automation_Test\
+cybersoft-app1-playwright-capstone/
 ├── .github/workflows/
 │   └── playwright-ci.yml                  # GitHub Actions CI/CD Pipeline (Bonus)
 ├── config/
@@ -62,7 +71,8 @@ D:\Automation_Test\
 ├── logs/                                  # File log chi tiết từng ngày do Winston xuất ra
 ├── pages/                                 # BasePage & các Page Objects chuẩn POM
 ├── scripts/
-│   └── generateTestCasesExcel.js          # Script xuất tự động file Excel 12 Test Cases
+│   ├── generateTestCasesExcel.js          # Script xuất tự động file Excel 12 Test Cases
+│   └── generateBugReportExcel.js          # Script xuất tự động file Excel Bug Report
 ├── tests/
 │   ├── 01_home_quick_booking.spec.js      # 2 TC: Trang chủ, Phim, Cụm Rạp & Đặt vé nhanh
 │   ├── 02_register.spec.js                # 4 TC: Đăng ký (Happy + JSON DDT + Trùng Email)

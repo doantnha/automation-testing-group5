@@ -1,7 +1,7 @@
 # 🐞 BÁO CÁO RÀ SOÁT TOÀN DIỆN 18 BUG THỰC TẾ TRÊN CYBERSOFT APP 1
 
 - **Hệ thống kiểm thử (SUT):** `https://demo1.cybersoft.edu.vn/`
-- **Phương pháp phát hiện:** Quét tự động bằng Playwright (`scripts/bugAudit.spec.js`) kết hợp phân tích Network API, Console Logs và DOM/CSS.
+- **Phương pháp phát hiện:** Rà soát thăm dò (Exploratory) bằng Playwright kết hợp phân tích Network API, Console Logs và DOM/CSS; kết quả thô được lưu tại `docs/bug_audit_results.json` (script quét nháp đã được gỡ khỏi repo sau khi xuất báo cáo).
 - **File Excel Bug Report đính kèm:** `docs/CyberSoft_APP1_Bug_Report.xlsx`
 - **Thư mục ảnh chụp bằng chứng:** `docs/bug-screenshots/`
 
@@ -18,7 +18,7 @@
 | **BUG-05** | **High** | Register (`/sign-up`) | Cho phép đăng ký thành công khi "Họ Tên" chỉ toàn dấu cách (`"     "`); API trả mã lỗi `500` khi trùng dữ liệu. | Mới | `07_register_whitespace_name_bug.png` |
 | **BUG-06** | **High** | Register & Account | Form `/sign-up` thiếu trường "Số điện thoại" (`soDT = null`), gây rỗng trường bắt buộc ở trang `/account`. | `CYB-15/16/17` | `11_account_privilege_escalation_select.png` |
 | **BUG-07** | **High** | Booking (`/purchase`) | Không giới hạn tối đa 10 ghế/lần đặt (chọn 12 ghế liên tiếp không có cảnh báo). | `CYB-5` | `13_seatmap_12_seats_no_limit_bug.png` |
-| **BUG-08** | **Medium** | Auth & Route Guard | Đã đăng nhập vẫn vào lại được `/sign-in`; khách chưa đăng nhập vẫn chọn được ghế rồi bấm Đặt vé mới báo lỗi. | Mới | `06_booking_seatmap.spec.js` |
+| **BUG-08** | **Medium** | Auth & Route Guard | Đã đăng nhập vẫn vào lại được `/sign-in`; khách chưa đăng nhập vẫn chọn được ghế rồi bấm Đặt vé mới báo lỗi. | Mới | `04_booking_seatmap.spec.js` (BKG-01) |
 | **BUG-09** | **Medium** | Header (Trang con) | Gãy ảnh Logo CyberSoft ở mọi trang con (`/detail/:id`, `/purchase/:id`) do dùng đường dẫn tương đối `./logo.png`. | Mới | `05_movie_detail.png` |
 | **BUG-10** | **Medium** | Banner & Tin tức | 16 lỗi Console `ERR_NAME_NOT_RESOLVED` do ảnh trỏ về domain chết `s3img.vcdn.vn`. | `CYB-8 / CYB-14` | `01_home_banner_broken_img.png` |
 | **BUG-11** | **Medium** | Tin tức (`Review`, `KM`) | Chuyển sang tab "Review" và "Khuyến mãi" trống rỗng bài viết và giữ nút "RÚT GỌN" của tab trước. | Mới | `02_news_review_tab.png` |

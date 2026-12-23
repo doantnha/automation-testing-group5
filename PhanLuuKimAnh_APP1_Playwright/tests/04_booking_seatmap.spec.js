@@ -1,4 +1,5 @@
 const { test, expect } = require('../fixtures/baseTest');
+const EnvConfig = require('../config/env.config');
 const { createRegisteredUser } = require('../fixtures/userSetup');
 const { logAssert } = require('../utils/logger');
 
@@ -45,6 +46,6 @@ test.describe('04. Sơ đồ ghế & Đặt vé (Seat Map & Ticket Booking)', ()
     await bookingPage.selectSeats(seatsToSelect);
 
     logAssert(`Kiểm tra hệ thống hiển thị cảnh báo giới hạn tối đa ${MAX_TICKETS_PER_BOOKING} vé khi chọn ghế thứ ${seatsToSelect}`);
-    await expect(bookingPage.swalPopup).toBeVisible({ timeout: 4000 });
+    await expect(bookingPage.swalPopup).toBeVisible({ timeout: EnvConfig.timeouts.shortExpect });
   });
 });

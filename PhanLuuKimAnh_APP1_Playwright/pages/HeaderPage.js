@@ -63,12 +63,12 @@ class HeaderPage extends BasePage {
   async clickLogoutAndConfirm() {
     await this.clickElement(this.logoutLink, 'Nút "Đăng xuất" trên Header');
     const confirmBtn = this.page.locator('.swal2-confirm');
-    if (await confirmBtn.isVisible({ timeout: 5000 }).catch(() => false)) {
+    if (await this.isVisibleWithin(confirmBtn)) {
       await this.clickElement(confirmBtn, 'Nút xác nhận "Đồng ý" đăng xuất');
 
       const secondOk = this.page.locator('.swal2-confirm');
-      if (await secondOk.isVisible({ timeout: 3000 }).catch(() => false)) {
-        await secondOk.click();
+      if (await this.isVisibleWithin(secondOk)) {
+        await this.clickElement(secondOk, 'Nút "OK" đóng thông báo đăng xuất thành công');
       }
     }
   }
