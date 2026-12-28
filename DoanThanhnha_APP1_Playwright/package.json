@@ -1,0 +1,28 @@
+{
+  "name": "doanthanhnha-app1-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automation framework cho APP 1 (demo1.cybersoft.edu.vn): Playwright + TypeScript + POM",
+  "scripts": {
+    "clean": "node -e \"for (const d of ['allure-results','allure-report','playwright-report','test-results']) require('fs').rmSync(d,{recursive:true,force:true})\"",
+    "pretest": "npm run clean",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed --workers=1",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:validation": "playwright test --grep @validation",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "report:allure": "allure serve allure-results",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.1.2",
+    "winston": "^3.19.0"
+  }
+}

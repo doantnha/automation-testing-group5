@@ -1,0 +1,6 @@
+[
+  { "logo": "cgv", "branchPrefix": "CGV" },
+  { "logo": "cinestar", "branchPrefix": "CNS" },
+  { "logo": "galaxy-cinema", "branchPrefix": "GLX" },
+  { "logo": "lotte-cinema", "branchPrefix": "Lotte" }
+]
