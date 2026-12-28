@@ -1,3 +1,0 @@
-id,title,account,password,errorType,expectedMessage
-RGV-002,Verify that an error message is displayed when registering with a password shorter than 6 characters,new,12345,field,Mật khẩu phải có ít nhất 6 kí tự
-RGV-003,Verify that an error message is displayed when registering with an existing username,existing,,server,Tài khoản đã tồn tại
