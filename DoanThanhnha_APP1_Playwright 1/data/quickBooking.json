@@ -1,0 +1,16 @@
+[
+  {
+    "id": "QBV-002",
+    "title": "Verify that an error message is displayed when buying a ticket without selecting a movie",
+    "select": [],
+    "expectedTitle": "Bạn chưa chọn phim",
+    "expectedText": "Vui lòng chọn phim"
+  },
+  {
+    "id": "QBV-003",
+    "title": "Verify that an error message is displayed when buying a ticket without selecting a showtime",
+    "select": ["film", "cinema"],
+    "expectedTitle": "Bạn chưa chọn ngày giờ chiếu",
+    "expectedText": "Vui lòng chọn ngày giờ chiếu"
+  }
+]
