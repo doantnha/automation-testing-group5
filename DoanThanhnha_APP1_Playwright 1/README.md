@@ -1,6 +1,6 @@
 # APP 1 Automation: Playwright + TypeScript
 
-- Học viên: Bảo
+- Học viên: Đoàn Thanh Nhã
 - Web được test: https://demo1.cybersoft.edu.vn/ (đặt vé xem phim)
 - Công nghệ: Playwright, TypeScript, Page Object Model, Winston, HTML Report, Allure Report
 
